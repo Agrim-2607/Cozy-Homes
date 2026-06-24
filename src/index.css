@@ -1,0 +1,401 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens ────────────────────────────────── */
+:root {
+  --bg:           #F4EFEA;
+  --fg:           #2A1E17;
+  --fg-muted:     rgba(42, 30, 23, 0.55);
+  --accent:       #9B7A5A;
+  --accent-hover: #7D5F43;
+  --border:       rgba(42, 30, 23, 0.10);
+  --footer-bg:    #1F1510;
+  --footer-fg:    #E5DCD3;
+  --card-bg:      rgba(255,255,255,0.45);
+
+  /* ease */
+  --ease:        cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* layout */
+  --container-max:  1440px;
+  --container-pad:  clamp(20px, 4vw, 80px);
+  --section-py:     clamp(72px, 10vw, 140px);
+}
+
+.dark {
+  --bg:           #121212;
+  --fg:           #E5DCD3;
+  --fg-muted:     rgba(229, 220, 211, 0.55);
+  --accent:       #B08A68;
+  --accent-hover: #C9A07A;
+  --border:       rgba(229, 220, 211, 0.10);
+  --footer-bg:    #0B0806;
+  --footer-fg:    #E5DCD3;
+  --card-bg:      rgba(255,255,255,0.04);
+}
+
+/* ─── Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
+  cursor: none;
+}
+
+/* ─── Global site gradient bg ────────────────────────── */
+/* Applied both on body and explicitly via .site-gradient-bg */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(176, 138, 104, 0.22), transparent 28%),
+    radial-gradient(circle at 85% 10%, rgba(155, 122, 90, 0.18), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(210, 180, 150, 0.20), transparent 34%),
+    radial-gradient(circle at 92% 62%, rgba(190, 155, 115, 0.14), transparent 26%),
+    radial-gradient(circle at 5%  72%, rgba(170, 130, 95, 0.16), transparent 25%);
+}
+
+/* All page content sits above the global gradient */
+body > * { position: relative; z-index: 1; }
+
+.site-gradient-bg {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(176, 138, 104, 0.22), transparent 28%),
+    radial-gradient(circle at 85% 10%, rgba(155, 122, 90, 0.18), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(210, 180, 150, 0.20), transparent 34%),
+    var(--bg);
+}
+
+/* ─── Hero bg slider ─────────────────────────────────── */
+.bg-slider-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 1.5s ease-in-out, transform 8s ease-out;
+  z-index: 0;
+}
+
+.bg-slider-img.active {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* ─── No scrollbar ─────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: none; background: none; border: none; padding: 0; }
+
+/* ─── Container ────────────────────────────────────── */
+.container {
+  width: min(100% - (var(--container-pad) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+/* ─── Section ──────────────────────────────────────── */
+.section {
+  padding-block: var(--section-py);
+}
+
+/* ─── Typography ───────────────────────────────────── */
+.display {
+  font-size: clamp(60px, 9vw, 140px);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  font-weight: 600;
+}
+
+.title-xl {
+  font-size: clamp(40px, 5.5vw, 88px);
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+}
+
+.title-lg {
+  font-size: clamp(28px, 3.5vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.overline {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.serif-italic {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ─── Buttons ──────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  transition: all 0.4s var(--ease);
+}
+.btn-primary:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 35px;
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 100px;
+  transition: all 0.4s var(--ease);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--fg);
+  transition: all 0.4s var(--ease);
+}
+.btn-icon:hover {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+  transform: rotate(45deg);
+}
+
+/* ─── Divider ──────────────────────────────────────── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+/* ─── Custom Cursor ────────────────────────────────── */
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s linear, opacity 0.3s;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 44px; height: 44px;
+  border: 1.5px solid rgba(155, 122, 90, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s var(--ease), height 0.4s var(--ease),
+              border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.cursor-ring.hovering {
+  width: 80px; height: 80px;
+  border-color: var(--accent);
+  background: rgba(155, 122, 90, 0.08);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .cursor-dot, .cursor-ring { display: none; }
+  body { cursor: auto; }
+  button { cursor: pointer; }
+}
+
+/* ─── Ambient glow ─────────────────────────────────── */
+.glow-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+  opacity: 0.22;
+  animation: blobFloat 12s ease-in-out infinite;
+}
+
+@keyframes blobFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-30px) scale(1.04); }
+}
+
+/* ─── Transitions ──────────────────────────────────── */
+.transition-base {
+  transition: all 0.5s var(--ease);
+}
+
+/* ─── Image Zoom ───────────────────────────────────── */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.9s var(--ease-out);
+  transform-origin: center;
+}
+.img-zoom:hover img {
+  transform: scale(1.07);
+}
+
+/* ─── Dark mode logo color override ───────────────── */
+.dark .logo-name {
+  color: var(--fg) !important;
+}
+
+/* ─── Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ─── Selection ────────────────────────────────────── */
+::selection { background: rgba(155, 122, 90, 0.25); }
+
+/* ─── Accordion ────────────────────────────────────── */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease);
+}
+.accordion-content.open {
+  grid-template-rows: 1fr;
+}
+.accordion-content > div {
+  overflow: hidden;
+}
+
+/* ─── Carousel ─────────────────────────────────────── */
+.carousel-track {
+  display: flex;
+  will-change: transform;
+  transition: transform 0.75s var(--ease-out);
+}
+
+/* ─── Navbar ───────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 1000;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease),
+              box-shadow 0.4s var(--ease);
+}
+.navbar.scrolled {
+  background: rgba(244, 239, 234, 0.85);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 40px rgba(42, 30, 23, 0.05);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.dark .navbar.scrolled {
+  background: rgba(18, 18, 18, 0.85);
+}
+
+/* ─── Footer ───────────────────────────────────────── */
+.footer-link {
+  font-size: 14px;
+  color: rgba(229, 220, 211, 0.55);
+  transition: color 0.3s;
+  display: block;
+  padding-block: 5px;
+}
+.footer-link:hover { color: var(--footer-fg); }
+
+/* ─── Services bento ───────────────────────────────── */
+.service-card .explore-arrow {
+  transform: translateX(-12px);
+  opacity: 0;
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+.service-card:hover .explore-arrow {
+  transform: translateX(0);
+  opacity: 1;
+}
+.service-card .card-img {
+  transition: transform 0.9s var(--ease-out);
+}
+.service-card:hover .card-img {
+  transform: scale(1.08);
+}
+
+/* ─── Stats number ─────────────────────────────────── */
+.stat-number {
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* ─── Blog card ────────────────────────────────────── */
+.blog-card .read-arrow {
+  transition: transform 0.35s var(--ease);
+}
+.blog-card:hover .read-arrow {
+  transform: translate(4px, -4px);
+}
