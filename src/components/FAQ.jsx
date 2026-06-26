@@ -27,13 +27,31 @@ export default function FAQ() {
   const [open, setOpen] = useState(null);
 
   return (
-    <section className="section">
-      <div className="container">
+    <section
+      id="faq"
+      className="section"
+    >
+    <div
+      className="container"
+      style={{
+        maxWidth: "1400px",
+        margin: "0 auto",
+        padding: "0 clamp(20px, 4vw, 48px)",
+      }}
+    >
         <div className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-16 lg:gap-24">
 
           {/* Left sticky label */}
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <p className="overline mb-4">Got Questions?</p>
+            <p 
+              className="underline mb-4" 
+              style={{
+                fontSize: "18px",
+                fontWeight: 500,
+              }}
+            >
+            Got Questions?
+            </p>
             <h2 className="title-xl mb-6">
               Frequently<br />
               <span className="serif-italic" style={{ color: 'var(--accent)' }}>asked.</span>

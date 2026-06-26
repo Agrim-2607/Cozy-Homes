@@ -240,33 +240,15 @@ export function AboutSection() {
       className="relative site-gradient-bg"
       style={{ color: "var(--fg)", fontFamily: "'Inter', sans-serif" }}
     >
-      <main className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24 w-full">
+      <main
+        className="w-full"
+        style={{
+          maxWidth: "1400px",
+          margin: "0 auto",
+          padding: "clamp(10px, 8vw, 80px) clamp(20px, 4vw, 48px) clamp(48px, 6vw, 80px)",
+        }}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left image */}
-          <div className="lg:col-span-5 w-full">
-            <div
-              className="overflow-hidden shadow-sm w-full"
-              style={{ aspectRatio: "4/5" }}
-            >
-              <img
-                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80"
-                alt="Modern luxurious bedroom interior"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  filter: "grayscale(10%)",
-                  transition: "transform 0.7s ease-out",
-                }}
-                onMouseEnter={(e) =>
-                  (e.currentTarget.style.transform = "scale(1.05)")
-                }
-                onMouseLeave={(e) =>
-                  (e.currentTarget.style.transform = "scale(1)")
-                }
-              />
-            </div>
-          </div>
 
           {/* Right text */}
           <div
@@ -275,13 +257,14 @@ export function AboutSection() {
             <div>
               <span
                 style={{
-                  fontSize: "11px",
+                  fontSize: "18px",
+                  textDecoration:"underline",
                   fontWeight: 600,
                   letterSpacing: "0.22em",
                   textTransform: "uppercase",
                   opacity: 0.6,
                   display: "block",
-                  marginBottom: "16px",
+                  padding: "15px",
                   color: "var(--accent)",
                 }}
               >
@@ -463,7 +446,8 @@ export function ServicesSection() {
           <div>
             <span
               style={{
-                fontSize: "11px",
+                fontSize: "18px",
+                textDecoration:"underline",
                 textTransform: "uppercase",
                 letterSpacing: "0.2em",
                 color: "var(--accent)",

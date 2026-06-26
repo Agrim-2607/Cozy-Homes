@@ -31,11 +31,13 @@ function LogoMark() {
 }
 
 const menuLinks = [
-  { num: '01', label: 'Home',     href: '#home'     },
-  { num: '02', label: 'About',    href: '#about'    },
-  { num: '03', label: 'Services', href: '#services' },
-  { num: '04', label: 'Journal',  href: '#blog'     },
-  { num: '05', label: 'Contact',  href: '#contact'  },
+  { num: '01', label: 'Home',           href: '#home'     },
+  { num: '02', label: 'About',          href: '#about'    },
+  { num: '03', label: 'Our Services',   href: '#services' },
+  { num: '04', label: 'Design Process', href: '#process'  },
+  { num: '05', label: "FAQ's",          href: '#faq'      },
+  { num: '06', label: 'Design Journal', href: '#blog'     },
+  { num: '07', label: 'Contact',        href: '#contact'  },
 ];
 
 const desktopLinks = menuLinks.slice(1); // skip Home from desktop nav

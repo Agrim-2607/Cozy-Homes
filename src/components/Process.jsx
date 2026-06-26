@@ -43,13 +43,21 @@ const steps = [
 
 export default function Process() {
   return (
-    <section className="section" style={{ background: 'var(--bg)' }}>
+    <section id="process" className="section" style={{ background: 'var(--bg)' }}>
       <div className="container">
         <hr className="divider mb-20" />
 
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div>
-            <p className="overline mb-4">How We Work</p>
+            <p 
+              className="underline mb-4"
+              style={{
+                fontSize: "18px",
+                fontWeight: 500,
+              }}
+            >
+              How We Work?
+            </p>
             <h2 className="title-xl">
               Our design<br />
               <span className="serif-italic" style={{ color: 'var(--accent)' }}>process.</span>
