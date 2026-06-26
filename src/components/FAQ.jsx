@@ -30,6 +30,7 @@ export default function FAQ() {
     <section
       id="faq"
       className="section"
+      style={{ scrollMarginTop: '76px' }}
     >
     <div
       className="container"
@@ -46,7 +47,7 @@ export default function FAQ() {
             <p 
               className="underline mb-4" 
               style={{
-                fontSize: "18px",
+                fontSize: "20px",
                 fontWeight: 500,
               }}
             >

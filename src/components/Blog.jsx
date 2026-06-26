@@ -35,9 +35,9 @@ export default function Blog() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div>
             <p 
-              className="overline mb-4"
+              className="underline mb-4"
               style={{
-                fontSize: "16px",
+                fontSize: "20px",
                 fontWeight: 500,
               }}
             >

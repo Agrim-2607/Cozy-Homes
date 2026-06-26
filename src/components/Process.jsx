@@ -43,7 +43,7 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="section" style={{ background: 'var(--bg)' }}>
+    <section id="process" className="section" style={{ background: 'var(--bg)', scrollMarginTop: '76px' }}>
       <div className="container">
         <hr className="divider mb-20" />
 
@@ -52,7 +52,7 @@ export default function Process() {
             <p 
               className="underline mb-4"
               style={{
-                fontSize: "18px",
+                fontSize: "20px",
                 fontWeight: 500,
               }}
             >
@@ -94,7 +94,7 @@ export default function Process() {
           ))}
         </div>
 
-        <hr className="divider mt-20" />
+        <hr className="divider mt-10" />
       </div>
     </section>
   );
