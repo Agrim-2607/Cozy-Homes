@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import { HeroSection, AboutSection, ServicesSection } from './components/Sections';
 import Process from './components/Process';
-import Showcase from './components/Showcase';
 import FAQ from './components/FAQ';
 import Blog from './components/Blog';
 import Footer from './components/Footer';
@@ -33,7 +32,6 @@ function App() {
         <HeroSection />
         <AboutSection />
         <ServicesSection />
-        <Showcase />
         <Process />
         <FAQ />
         <Blog />

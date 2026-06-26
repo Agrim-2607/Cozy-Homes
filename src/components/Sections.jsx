@@ -55,65 +55,120 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full flex flex-col justify-between text-white overflow-hidden"
+      style={{
+        position: 'relative',
+        minHeight: '100vh',
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        color: '#fff',
+        overflow: 'hidden',
+        background: '#1c1a17',
+      }}
     >
+      {/* ── Slider background images ── */}
       {heroImages.map((image, index) => (
         <div
           key={index}
-          className={`bg-slider-img ${activeHeroSlide === index ? "active" : ""}`}
+          className={`bg-slider-img${activeHeroSlide === index ? ' active' : ''}`}
           style={{ backgroundImage: `url(${image})` }}
         />
       ))}
 
-      <div className="absolute inset-0 bg-black/35 z-10 pointer-events-none" />
+      {/* ── Dark overlay ── */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'rgba(0,0,0,0.35)',
+          zIndex: 10,
+          pointerEvents: 'none',
+        }}
+      />
 
-      <div className="relative z-20 max-w-7xl mx-auto px-6 md:px-12 w-full flex flex-col justify-between min-h-screen pt-24 pb-8">
+      {/* ── Content layer ── */}
+      <div
+        style={{
+          position: 'relative',
+          zIndex: 20,
+          maxWidth: '1280px',
+          margin: '0 auto',
+          padding: '0 48px',
+          width: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          minHeight: '100vh',
+          paddingTop: '96px',
+          paddingBottom: '32px',
+          boxSizing: 'border-box',
+        }}
+      >
+        {/* Spacer top */}
         <div />
 
-        <div className="w-full flex flex-col justify-center my-auto py-8">
-          <div className="w-full mb-2 md:mb-4">
+        {/* ── Typography block (center of hero) ── */}
+        <div style={{ width: '100%', paddingTop: '32px', paddingBottom: '32px' }}>
+
+          {/* Row 1: INSPIRED SPACES — full width */}
+          <div style={{ width: '100%', marginBottom: '12px' }}>
             <h1
               style={{
-                fontFamily: "'Inter', sans-serif",
-                fontSize: "clamp(40px, 8vw, 100px)",
+                fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                fontSize: 'clamp(40px, 8.5vw, 105px)',
                 fontWeight: 400,
-                textTransform: "uppercase",
-                letterSpacing: "-0.04em",
+                textTransform: 'uppercase',
+                letterSpacing: '-0.04em',
                 lineHeight: 1,
+                margin: 0,
+                color: '#fff',
               }}
             >
               Inspired Spaces
             </h1>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-start w-full mt-4 lg:mt-6">
-            <div className="lg:col-span-5 max-w-md lg:pr-6 order-2 lg:order-1">
+          {/* Row 2: paragraph left + ELEVATED LIVING right */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: '5fr 7fr',
+              gap: '32px 16px',
+              alignItems: 'flex-start',
+              marginTop: '24px',
+            }}
+          >
+            {/* Left: description */}
+            <div style={{ maxWidth: '420px', paddingRight: '24px' }}>
               <p
                 style={{
                   fontFamily: "'Inter', sans-serif",
-                  fontSize: "clamp(14px, 1.6vw, 17px)",
-                  color: "rgba(231,229,228,0.92)",
+                  fontSize: 'clamp(13px, 1.4vw, 17px)',
+                  color: 'rgba(231,229,228,0.92)',
                   fontWeight: 300,
                   lineHeight: 1.75,
-                  letterSpacing: "0.02em",
-                  opacity: 0.9,
+                  letterSpacing: '0.02em',
+                  margin: 0,
                 }}
               >
                 We design refined interiors that blend comfort and style, creating spaces that feel inviting and functional while reflecting your personality with thoughtful details and timeless elegance.
               </p>
             </div>
 
-            <div className="lg:col-span-7 lg:text-right order-1 lg:order-2 lg:pt-2">
+            {/* Right: ELEVATED LIVING */}
+            <div style={{ textAlign: 'right' }}>
               <h2
                 style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "clamp(40px, 8vw, 100px)",
+                  fontFamily: "'Inter', 'Plus Jakarta Sans', sans-serif",
+                  fontSize: 'clamp(40px, 8.5vw, 105px)',
                   fontWeight: 400,
-                  textTransform: "uppercase",
-                  letterSpacing: "-0.04em",
+                  textTransform: 'uppercase',
+                  letterSpacing: '-0.04em',
                   lineHeight: 1,
-                  color: "rgba(255,255,255,0.95)",
-                  whiteSpace: "nowrap",
+                  color: 'rgba(255,255,255,0.95)',
+                  whiteSpace: 'nowrap',
+                  margin: 0,
                 }}
               >
                 Elevated Living
@@ -122,45 +177,51 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="w-full border-t border-white/20 pt-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* ── Bottom feature links ── */}
+        <div
+          style={{
+            width: '100%',
+            borderTop: '1px solid rgba(255,255,255,0.2)',
+            paddingTop: '24px',
+          }}
+        >
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: '16px',
+            }}
+          >
             {[
-              "Functional Space Planning",
-              "Stylish Material Selection",
-              "Tailored Design Concepts",
-            ].map((item) => (
+              { label: 'Functional Space Planning', align: 'left' },
+              { label: 'Stylish Material Selection', align: 'center' },
+              { label: 'Tailored Design Concepts', align: 'right' },
+            ].map(({ label, align }) => (
               <a
-                key={item}
+                key={label}
                 href="#services"
-                className="group flex items-center justify-between py-2 md:py-0 border-b border-white/10 md:border-none transition-all"
-                style={{ textDecoration: "none", cursor: "none" }}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: align === 'center' ? 'center' : align === 'right' ? 'flex-end' : 'flex-start',
+                  gap: '8px',
+                  textDecoration: 'none',
+                  cursor: 'none',
+                }}
               >
                 <span
                   style={{
                     fontFamily: "'Inter', sans-serif",
-                    fontSize: "clamp(13px, 1.2vw, 16px)",
+                    fontSize: 'clamp(12px, 1vw, 15px)',
                     fontWeight: 500,
-                    letterSpacing: "0.04em",
-                    color: "rgba(231,229,228,0.88)",
-                    transition: "color 0.3s",
+                    letterSpacing: '0.04em',
+                    color: 'rgba(231,229,228,0.88)',
+                    transition: 'color 0.3s',
                   }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.color = "rgba(231,229,228,0.88)")
-                  }
+                  onMouseEnter={(e) => (e.currentTarget.style.color = '#fff')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(231,229,228,0.88)')}
                 >
-                  {item}
-                </span>
-                <span
-                  className="hidden md:inline"
-                  style={{
-                    transform: "translateX(-10px)",
-                    opacity: 0,
-                    transition: "all 0.3s",
-                    color: "rgba(210,180,140,0.8)",
-                  }}
-                >
-                  →
+                  {label}
                 </span>
               </a>
             ))}
@@ -170,6 +231,7 @@ export function HeroSection() {
     </section>
   );
 }
+
 
 export function AboutSection() {
   return (

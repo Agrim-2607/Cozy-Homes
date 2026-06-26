@@ -76,8 +76,7 @@ body::before {
     radial-gradient(circle at 5%  72%, rgba(170, 130, 95, 0.16), transparent 25%);
 }
 
-/* All page content sits above the global gradient */
-body > * { position: relative; z-index: 1; }
+/* NOTE: Do NOT add position:relative to body > * — it breaks hero absolute bg images */
 
 .site-gradient-bg {
   background:
