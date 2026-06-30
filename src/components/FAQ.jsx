@@ -36,7 +36,7 @@ export default function FAQ() {
       className="container"
       style={{
         maxWidth: "1400px",
-        margin: "0 auto",
+        margin: "0",
         padding: "0 clamp(20px, 4vw, 48px)",
       }}
     >
